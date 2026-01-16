@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body & Life Eletrofitness | Agende sua Aula Experimental Gratuita</title>
+    <meta name="description" content="Body & Life Eletrofitness utiliza tecnologia de eletroestimulação para resultados rápidos e eficientes. Agende sua aula experimental gratuita e transforme seu corpo.">
+    <meta name="keywords" content="eletrofitness, eletroestimulação, fitness, academia, treino, resultados, aula experimental, body & life">
+    <base target="_self">
+    <link rel="canonical" href="https://www.bodylifeeletrofitness.com.br">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --background: #000000;
+            --foreground: #ffffff;
+            --primary: #FFC5D3; 
+            --primary-foreground: #000000;
+            --secondary: #111111;
+            --accent: #FFC5D3;
+            --muted: #1a1a1a;
+            --muted-foreground: #a1a1aa;
+            --border: rgba(255, 255, 255, 0.1);
+            --radius: 0.75rem;
+
+            --font-heading: 'Montserrat', system-ui, sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+        }
+
+        /* Reset Básico */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--foreground);
+            background-color: var(--background);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Utilidades */
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 clamp(1.5rem, 5vw, 3rem);
+        }
+
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .justify-center { justify-content: center; }
+        .items-center { align-items: center; }
+        .text-center { text-align: center; }
+        .relative { position: relative; }
+        .overflow-hidden { overflow: hidden; }
+
+        /* Espaçamento */
+        section {
+            padding: clamp(4rem, 10vh, 8rem) 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Tipografia */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--foreground);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem); 
+            letter-spacing: -0.05em;
+        }
+
+        h2 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            letter-spacing: -0.03em;
+        }
+
+        h3 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+        }
+
+        p {
+            font-family: var(--font-body);
+            font-size: clamp(1rem, 2.5vw, 1.125rem);
+            line-height: 1.8;
+            color: var(--muted-foreground);
+            max-width: 75ch;
+        }
+
+        .text-primary { color: var(--primary); }
+        .text-accent { color: var(--accent); }
+
+        /* Botões */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: var(--radius);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            border: none;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            box-shadow: 0 4px 15px rgba(255, 197, 211, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 197, 211, 0.5);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--foreground);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px) scale(1.02);
+            background-color: rgba(255, 197, 211, 0.1);
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 197, 211, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            transition: all 0.3s ease-out;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .header.scrolled {
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 197, 211, 0.2);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: clamp(40px, 6vw, 75px); 
+            width: auto;
+            object-fit: contain;
+            image-rendering: -webkit-optimize-contrast; 
+            filter: drop-shadow(0 0 10px rgba(255, 197, 211, 0.3));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            position: relative;
+            font-weight: 500;
+            color: #ffffff;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .header-cta {
+            margin-left: 2.5rem;
+            font-size: 1rem;
+            padding: 0.75rem 1.75rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: #ffffff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 70%;
+            height: 100%;
+            background-color: #000000;
+            padding: 8rem 2rem 2rem;
+            transition: right 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            z-index: 999;
+        }
+
+        .mobile-nav.open {
+            right: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: #000000;
+            padding-top: 120px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            padding: 0 1rem;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2.5rem;
+        }
+
+        /* Testimonials Reel Format */
+        .testimonials-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .reel-video-container {
+            width: 320px;
+            height: 568px; /* 9:16 aspect ratio */
+            background: #111;
+            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 197, 211, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .reel-video-container:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+        }
+        .reel-video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Contact Form */
+        .contact-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 2.5rem;
+            background: #111;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 197, 211, 0.1);
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: left;
+        }
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            padding: 1rem;
+            background: #000;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            color: #fff;
+            width: 100%;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .contact-item svg {
+            color: var(--primary);
+        }
+
+        /* FAQ Section */
+        .faq-accordion {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .faq-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 197, 211, 0.1);
+            margin-bottom: 1rem;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .faq-question:hover {
+            background: rgba(255, 197, 211, 0.05);
+        }
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0, 1, 0, 1);
+            color: var(--muted-foreground);
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 1.5rem 1.5rem;
+            transition: all 0.3s cubic-bezier(1, 0, 1, 0);
+        }
+        .faq-icon {
+            transition: transform 0.3s;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Modal experimental fixeado */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: #000;
+            border: 1px solid var(--primary);
+            padding: 3rem;
+            border-radius: 1rem;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Footer fixeado */
+        .footer {
+            background-color: #000;
+            border-top: 1px solid rgba(255, 197, 211, 0.1);
+            padding-top: 5rem;
+            padding-bottom: 3rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: left;
+        }
+        .footer-links h4 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .footer-links a {
+            color: var(--muted-foreground);
+            transition: color 0.3s;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .social-icon {
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            color: var(--muted-foreground);
+            font-size: 0.9rem;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            background: #25d366;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9997;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Animatioms */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-scale { opacity: 0; transform: scale(0.95); transition: 0.8s all ease; }
+        .reveal-scale.active { opacity: 1; transform: scale(1); }
+
+        @media (max-width: 1023px) {
+            .nav-links, .header-cta { display: none; }
+            .hamburger { display: flex; }
+        }
+        @media (max-width: 767px) {
+            .hero-ctas { flex-direction: column; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="#home" class="logo">
+                <img src="https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/ranger-images/cdbd95b4-77ca-4df8-ab62-fd6e273fb9ab/1768595291924-oaxa5g.png" alt="Body & Life Logo" style="image-rendering: -webkit-optimize-contrast; object-fit: contain;">
+            </a>
+            <nav class="nav-links">
+                <a href="#about">Sobre Nós</a>
+                <a href="#services">Serviços</a>
+                <a href="#benefits">Benefícios</a>
+                <a href="#testimonials">Casos de Sucesso</a>
+                <a href="#contact">Contato</a>
+            </nav>
+            <button class="btn btn-primary header-cta" onclick="openAppointmentModal()">Agendar Aula Grátis</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav class="mobile-nav">
+                <a href="#home" onclick="closeMobileNav()">Home</a>
+                <a href="#about" onclick="closeMobileNav()">Sobre Nós</a>
+                <a href="#services" onclick="closeMobileNav()">Serviços</a>
+                <a href="#benefits" onclick="closeMobileNav()">Benefícios</a>
+                <a href="#testimonials" onclick="closeMobileNav()">Casos de Sucesso</a>
+                <a href="#contact" onclick="closeMobileNav()">Contato</a>
+                <button class="btn btn-primary" onclick="openAppointmentModal(); closeMobileNav();">Agendar Aula Grátis</button>
+            </nav>
+        </div>
+    </header>
+
+    <div id="login-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:9999;align-items:center;justify-content:center;">
+        <div style="background:#1a1a1a;padding:2rem;border-radius:1rem;max-width:400px;width:90%;position:relative;">
+            <h2 style="margin-bottom:1.5rem;text-align:center;">🔐 Acesso Admin</h2>
+            <input type="email" id="admin-email" placeholder="Email" style="width:100%;padding:0.75rem;margin:0.5rem 0;background:#000;border:1px solid #333;border-radius:0.5rem;color:#fff;">
+            <input type="password" id="admin-password" placeholder="Senha" style="width:100%;padding:0.75rem;margin:0.5rem 0;background:#000;border:1px solid #333;border-radius:0.5rem;color:#fff;">
+            <button onclick="doLogin()" style="width:100%;padding:0.75rem;background:#FFC5D3;border:none;border-radius:0.5rem;color:#000;font-weight:700;cursor:pointer;margin-top:1rem;">Entrar</button>
+            <p id="login-error" style="color:#f66;text-align:center;margin-top:0.5rem;display:none;">Email ou senha incorretos</p>
+            <button onclick="closeLogin()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;color:#999;font-size:1.5rem;cursor:pointer;">×</button>
+        </div>
+    </div>
+
+    <main id="site-publico">
+        <section class="hero" id="home">
+            <div class="hero-content reveal active">
+                <h1>Transforme seu Corpo com <span class="text-primary">Eletrofitness</span></h1>
+                <p>Experimente o futuro do treino: 20 minutos de eletroestimulação equivalem a horas na academia. Alcance seus resultados de forma rápida e eficiente com a Body & Life.</p>
+                <div class="hero-ctas">
+                    <button class="btn btn-primary" onclick="openAppointmentModal()">Agende sua Aula Experimental Gratuita</button>
+                    <a href="#services" class="btn btn-secondary">Saiba Mais</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <div class="grid-2col" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; align-items: center;">
+                    <div class="about-video reveal-scale">
+                        <video src="https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/site-videos/cdbd95b4-77ca-4df8-ab62-fd6e273fb9ab/1768593629078-qj1w3b.mp4" autoplay loop playsinline controls style="width:100%; height:100%; object-fit:cover; border-radius: var(--radius); border: 1px solid var(--primary);"></video>
+                    </div>
+                    <div class="about-content reveal">
+                        <h2 style="margin-bottom: 2rem;">Sua Jornada para a <span class="text-primary">Melhor Forma</span></h2>
+                        <p style="margin-bottom: 1.5rem;">A Body & Life Eletrofitness combina tecnologia de ponta com acompanhamento personalizado para maximizar seus resultados.</p>
+                        <p>Nossa metodologia ativa mais de 300 músculos simultaneamente, proporcionando um treino intenso em apenas 20 minutos de forma totalmente segura e supervisionada.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="container">
+                <div class="section-header reveal text-center" style="margin-bottom: 4rem;">
+                    <h2>Nossos <span class="text-primary">Serviços</span></h2>
+                    <p style="margin: 1rem auto;">Tecnologia e expertise a favor da sua saúde.</p>
+                </div>
+                <div class="services-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div class="glass-card service-card reveal-scale text-center">
+                        <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Eletroestimulação EMS</h3>
+                        <p style="font-size: 1rem;">Treino de corpo inteiro que ativa até 90% dos músculos em apenas 20 minutos.</p>
+                    </div>
+                    <div class="glass-card service-card reveal-scale text-center">
+                        <h3 style="margin-bottom: 1rem;">Personalizado</h3>
+                        <p>Plano desenvolvido sob medida para seus objetivos de performance ou emagrecimento.</p>
+                    </div>
+                    <div class="glass-card service-card reveal-scale text-center">
+                        <h3 style="margin-bottom: 1rem;">Saúde & Bem-Estar</h3>
+                        <p>Abordagem completa focada em longevidade, postura e recuperação muscular.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="benefits" class="benefits">
+            <div class="container">
+                <div class="section-header reveal text-center" style="margin-bottom: 4rem;">
+                    <h2>Benefícios da <span class="text-primary">Eletroestimulação</span></h2>
+                    <p style="margin: 1rem auto;">Descubra como a tecnologia EMS pode transformar seu condicionamento físico rapidamente.</p>
+                </div>
+                <div class="benefits-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                    <div class="glass-card reveal">
+                        <h4 class="text-primary" style="margin-bottom: 1rem;">⚡ Alta Eficiência</h4>
+                        <p>20 minutos de treino equivalem a até 3 horas de academia convencional devido à ativação profunda das fibras musculares.</p>
+                    </div>
+                    <div class="glass-card reveal">
+                        <h4 class="text-primary" style="margin-bottom: 1rem;">🔥 Queima de Gordura</h4>
+                        <p>Acelera drasticamente o metabolismo basal, auxiliando na redução de gordura corporal e celulite.</p>
+                    </div>
+                    <div class="glass-card reveal">
+                        <h4 class="text-primary" style="margin-bottom: 1rem;">💪 Fortalecimento</h4>
+                        <p>Trabalha mais de 300 músculos simultaneamente, incluindo as camadas mais profundas de difícil acesso.</p>
+                    </div>
+                    <div class="glass-card reveal">
+                        <h4 class="text-primary" style="margin-bottom: 1rem;">🦴 Zero Impacto</h4>
+                        <p>Ideal para reabilitação ou para quem possui problemas articulares, pois não utiliza cargas externas pesadas.</p>
+                    </div>
+                    <div class="glass-card reveal">
+                        <h4 class="text-primary" style="margin-bottom: 1rem;">🧘 Postura e Dores</h4>
+                        <p>Fortalece o core e a musculatura das costas, reduzindo dores lombares e melhorando o alinhamento corporal.</p>
+                    </div>
+                    <div class="glass-card reveal">
+                        <h4 class="text-primary" style="margin-bottom: 1rem;">⏱️ Ganho de Tempo</h4>
+                        <p>Perfeito para quem tem uma rotina agitada mas não abre mão da saúde e do corpo em forma.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="testimonials">
+            <div class="container">
+                <div class="section-header reveal text-center" style="margin-bottom: 3rem;">
+                    <h2>Depoimentos de <span class="text-primary">Sucesso</span></h2>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="reel-video-container reveal-scale">
+                        <video id="reel1" controls playsinline poster="https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/ranger-images/cdbd95b4-77ca-4df8-ab62-fd6e273fb9ab/1768595291924-oaxa5g.png">
+                            <source src="https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/site-videos/cdbd95b4-77ca-4df8-ab62-fd6e273fb9ab/1768596302401-gmggb.mp4" type="video/mp4">
+                            Seu navegador não suporta vídeos.
+                        </video>
+                    </div>
+                    <div class="reel-video-container reveal-scale">
+                        <video id="reel2" controls playsinline poster="https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/ranger-images/cdbd95b4-77ca-4df8-ab62-fd6e273fb9ab/1768595291924-oaxa5g.png">
+                            <source src="https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/site-videos/cdbd95b4-77ca-4df8-ab62-fd6e273fb9ab/1768596309614-32wei.mp4" type="video/mp4">
+                            Seu navegador não suporta vídeos.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="faq">
+            <div class="container">
+                <div class="section-header reveal text-center" style="margin-bottom: 4rem;">
+                    <h2>Perguntas <span class="text-primary">Frequentes</span></h2>
+                    <p style="margin: 1rem auto;">Tire suas dúvidas principais sobre o treino EMS.</p>
+                </div>
+                <div class="faq-accordion reveal">
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Como funciona a eletroestimulação?
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>O sistema EMS envia impulsos elétricos de baixa frequência diretamente aos músculos através de um colete especial. Isso imita o sinal que o cérebro envia, mas de forma muito mais intensa e abrangente, ativando quase 100% das fibras musculares.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Dói ou traz algum risco?
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Não dói. Você sente uma vibração ou formigamento intenso enquanto realiza os movimentos conduzidos pelo personal. É uma tecnologia segura, usada há décadas na fisioterapia e agora otimizada para o fitness.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Quantas vezes por semana devo treinar?
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Devido à alta intensidade e ao tempo necessário para a recuperação muscular completa, recomendamos apenas 1 a 2 sessões semanais de 20 minutos.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            Preciso levar alguma roupa especial?
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Fornecemos uma vestimenta de algodão específica para ser usada por baixo do colete de eletrodos para garantir a melhor condutividade e higiene.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-header reveal text-center" style="margin-bottom: 4rem;">
+                    <h2>Fale <span class="text-primary">Conosco</span></h2>
+                    <p style="margin: 1rem auto;">Estamos prontos para tirar suas dúvidas.</p>
+                </div>
+                <div class="contact-grid">
+                    <form class="contact-form reveal" id="contactForm">
+                        <div class="form-group"><label>Nome Completo</label><input type="text" name="name" required placeholder="Seu nome"></div>
+                        <div class="form-group"><label>WhatsApp</label><input type="tel" name="phone" required placeholder="(65) 99957-1285"></div>
+                        <div class="form-group"><label>Sua Mensagem</label><textarea name="message" rows="4" required placeholder="Como podemos ajudar?"></textarea></div>
+                        <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+                    </form>
+                    <div class="contact-info reveal">
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6.7-6.7A19.79 19.79 0 0 1 2 4.18V2a2 2 0 0 1 2-2h3.28a2 2 0 0 1 2 1.76L10.94 9a2 2 0 0 1-1.87 2 12.55 12.55 0 0 0-4.83-4.83 2 2 0 0 1 2-1.87l7.24 1.83a2 2 0 0 1 1.76 2z"/></svg>
+                            <div><strong>Nosso WhatsApp</strong><br><a href="https://wa.me/5565999571285">(65) 99957-1285</a></div>
+                        </div>
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <div><strong>Localização</strong><br><span>Cuiabá - MT</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container reveal text-center">
+                <h2 style="margin-bottom: 2rem;">Sua <span class="text-primary">Transformação</span> Começa Agora</h2>
+                <button class="btn btn-primary" onclick="openAppointmentModal()">Agende Agora Sua Aula Grátis</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="appointmentModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAppointmentModal()">×</button>
+            <h3 style="margin-bottom: 1.5rem;">Aula <span class="text-primary">Experimental</span></h3>
+            <form id="appointmentForm" style="display: flex; flex-direction: column; gap: 1rem;">
+                <div class="form-group"><label>Nome</label><input type="text" name="name" required></div>
+                <div class="form-group"><label>WhatsApp</label><input type="tel" name="phone" required></div>
+                <div class="form-group"><label>Data</label><input type="date" name="date" required id="apptDate"></div>
+                <div class="form-group">
+                    <label>Horário</label>
+                    <div class="time-slots" id="timeSlots"></div>
+                    <input type="hidden" name="time" id="selectedTime">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 1rem;">Confirmar Agendamento</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PAINEL ADMIN -->
+    <section id="admin-panel" style="display:none;min-height:100vh;background:#000;position:fixed;top:0;left:0;width:100%;z-index:99999;overflow-y:auto;">
+        <aside style="position:fixed;left:0;top:0;width:260px;height:100vh;background:#111;padding:1.5rem;border-right:1px solid var(--primary);">
+            <div style="font-size:1.25rem;font-weight:700;margin-bottom:2rem;display:flex;align-items:center;gap:10px;"><img src="https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/ranger-images/cdbd95b4-77ca-4df8-ab62-fd6e273fb9ab/1768595291924-oaxa5g.png" style="height:30px; object-fit: contain;"> Admin</div>
+            <nav>
+                <button onclick="showAdminSection('dashboard')" style="display:block;width:100%;text-align:left;padding:0.75rem;background:transparent;border:none;color:#fff;cursor:pointer;border-radius:0.5rem;margin:0.25rem 0;">📊 Dashboard</button>
+                <button onclick="showAdminSection('leads')" style="display:block;width:100%;text-align:left;padding:0.75rem;background:transparent;border:none;color:#fff;cursor:pointer;border-radius:0.5rem;margin:0.25rem 0;">👥 Leads</button>
+                <button onclick="doLogout()" style="display:block;width:100%;text-align:left;padding:0.75rem;background:transparent;border:none;color:#f66;cursor:pointer;border-radius:0.5rem;margin-top:2rem;">🚪 Sair</button>
+            </nav>
+        </aside>
+        <main style="margin-left:260px;padding:2rem;">
+            <div id="admin-dashboard">
+                <h1 style="margin-bottom:1.5rem;">Dashboard</h1>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+                    <div style="background:#111;padding:1.5rem;border-radius:1rem;text-align:center;border:1px solid var(--primary);">
+                        <div id="total-leads" style="font-size:2rem;font-weight:700;color:var(--primary);">0</div>
+                        <div style="color:#999;">Total de Leads</div>
+                    </div>
+                    <div style="background:#111;padding:1.5rem;border-radius:1rem;text-align:center;border:1px solid var(--primary);">
+                        <div id="total-views" style="font-size:2rem;font-weight:700;color:var(--primary);">0</div>
+                        <div style="color:#999;">Visualizações</div>
+                    </div>
+                </div>
+            </div>
+            <div id="admin-leads" style="display:none;">
+                <h1 style="margin-bottom:1.5rem;">Leads Capturados</h1>
+                <div id="leads-list" style="background:#111;border-radius:1rem;overflow-x:auto;"></div>
+            </div>
+        </main>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-branding">
+                    <img src="https://qrtsscriyntbelxxduiq.supabase.co/storage/v1/object/public/ranger-images/cdbd95b4-77ca-4df8-ab62-fd6e273fb9ab/1768595291924-oaxa5g.png" alt="Logo" style="height:60px; margin-bottom: 1.5rem; image-rendering: -webkit-optimize-contrast; object-fit: contain;">
+                    <p>Referência em EMS e condicionamento físico de alta performance. Resultados em 20 minutos.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/bodyelife.eletro/" target="_blank" class="social-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61550507126511&locale=pt_BR" target="_blank" class="social-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="https://wa.me/5565999571285" target="_blank" class="social-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Menu Rápido</h4>
+                    <ul>
+                        <li><a href="#about">Quem Somos</a></li>
+                        <li><a href="#services">Treinos</a></li>
+                        <li><a href="#benefits">Benefícios</a></li>
+                        <li><a href="#contact">Localização</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li style="color:var(--muted-foreground);">(65) 99957-1285</li>
+                        <li style="color:var(--muted-foreground);">Cuiabá - MT</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Body & Life Eletrofitness. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5565999571285" target="_blank" class="whatsapp-float">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:white;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </a>
+
+    <button onclick="openAdmin()" id="admin-crown-btn" style="position:fixed;bottom:100px;right:20px;width:50px;height:50px;background:linear-gradient(135deg,#fbbf24,#f59e0b);border:none;border-radius:50%;cursor:pointer;z-index:9998;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 15px rgba(251,191,36,0.4);transition:transform 0.3s,box-shadow 0.3s;" onmouseover="this.style.transform='scale(1.1)';this.style.boxShadow='0 6px 20px rgba(251,191,36,0.6)';" onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 15px rgba(251,191,36,0.4)';">👑</button>
+
+    <script>
+        // ADMIN CONFIG
+        const ADMIN_CREDS = { email: 'admin@site.com', password: 'Admin@2024!' };
+        let adminLogged = localStorage.getItem('adminLogged') === 'true';
+        let siteLeads = JSON.parse(localStorage.getItem('siteLeads') || '[]');
+
+        function openAdmin() { if (adminLogged) { document.getElementById('site-publico').style.display = 'none'; document.getElementById('admin-panel').style.display = 'block'; updateAdminDashboard(); } else { document.getElementById('login-modal').style.display = 'flex'; } }
+        function closeLogin() { document.getElementById('login-modal').style.display = 'none'; }
+        function doLogin() { const e = document.getElementById('admin-email').value; const p = document.getElementById('admin-password').value; if (e === ADMIN_CREDS.email && p === ADMIN_CREDS.password) { adminLogged = true; localStorage.setItem('adminLogged', 'true'); closeLogin(); openAdmin(); } else { document.getElementById('login-error').style.display = 'block'; } }
+        function doLogout() { adminLogged = false; localStorage.removeItem('adminLogged'); document.getElementById('admin-panel').style.display = 'none'; document.getElementById('site-publico').style.display = 'block'; }
+        function showAdminSection(s) { document.getElementById('admin-dashboard').style.display = 'none'; document.getElementById('admin-leads').style.display = 'none'; document.getElementById('admin-' + s).style.display = 'block'; if (s === 'leads') renderLeads(); }
+        function updateAdminDashboard() { document.getElementById('total-leads').textContent = siteLeads.length; document.getElementById('total-views').textContent = parseInt(localStorage.getItem('pageViews') || '1'); }
+        function renderLeads() { const c = document.getElementById('leads-list'); if (!siteLeads.length) { c.innerHTML = '<p style="padding:2rem;text-align:center;color:#999;">Nenhum lead capturado.</p>'; return; } c.innerHTML = '<table style="width:100%;border-collapse:collapse;color:white;"><thead><tr style="background:#222;"><th style="padding:1rem;text-align:left;">Nome</th><th style="padding:1rem;">Contato</th><th style="padding:1rem;">Interesse</th><th style="padding:1rem;">Data</th></tr></thead><tbody>' + siteLeads.map(l => `<tr style="border-bottom:1px solid #333;"><td style="padding:1rem;">${l.nome}</td><td style="padding:1rem;">${l.telefone || l['phone'] || l.email}</td><td style="padding:1rem;">${l.service || l.message || '-'}</td><td style="padding:1rem;">${l.data}</td></tr>`).join('') + '</tbody></table>'; }
+
+        // SITE CORE
+        window.addEventListener('scroll', () => { 
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) header.classList.add('scrolled'); 
+            else header.classList.remove('scrolled'); 
+        });
+
+        const hamburger = document.querySelector('.hamburger');
+        const mobileNav = document.querySelector('.mobile-nav');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileNav.classList.toggle('open'); });
+        function closeMobileNav() { hamburger.classList.remove('open'); mobileNav.classList.remove('open'); }
+
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); }); }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal, .reveal-scale').forEach(el => observer.observe(el));
+
+        function openAppointmentModal() { document.getElementById('appointmentModal').classList.add('active'); generateTimeSlots(); }
+        function closeAppointmentModal() { document.getElementById('appointmentModal').classList.remove('active'); }
+        
+        function generateTimeSlots() { 
+            const c = document.getElementById('timeSlots'); 
+            c.innerHTML = ''; 
+            ["08:00", "10:00", "14:00", "16:00", "18:00"].forEach(t => { 
+                const b = document.createElement('button'); 
+                b.type = 'button'; 
+                b.className = 'time-slot-btn'; 
+                b.style.cssText = "background:#222; border:1px solid #444; color:white; padding:0.5rem; border-radius:4px; cursor:pointer;"; 
+                b.textContent = t; 
+                b.onclick = () => { 
+                    document.querySelectorAll('.time-slot-btn').forEach(btn => {btn.style.background = '#222'; btn.style.color='white';}); 
+                    b.style.background = '#FFC5D3'; 
+                    b.style.color = '#000'; 
+                    document.getElementById('selectedTime').value = t; 
+                }; 
+                c.appendChild(b); 
+            }); 
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+        }
+
+        function saveLead(d) { d.data = new Date().toLocaleString('pt-BR'); siteLeads.push(d); localStorage.setItem('siteLeads', JSON.stringify(siteLeads)); }
+        
+        document.getElementById('contactForm').addEventListener('submit', function(e) { 
+            e.preventDefault(); 
+            const fd = new FormData(this); 
+            saveLead({ nome: fd.get('name'), telefone: fd.get('phone'), message: fd.get('message') }); 
+            alert('Mensagem enviada com sucesso!'); 
+            this.reset(); 
+        });
+
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) { 
+            e.preventDefault(); 
+            const fd = new FormData(this); 
+            if(!fd.get('time')) return alert('Por favor, selecione um horário para seu agendamento.'); 
+            saveLead({ nome: fd.get('name'), telefone: fd.get('phone'), service: `Aula Experimental (${fd.get('date')} as ${fd.get('time')})` }); 
+            alert('Agendamento solicitado com sucesso! Entraremos em contato via WhatsApp.'); 
+            closeAppointmentModal(); 
+            this.reset(); 
+        });
+        
+        localStorage.setItem('pageViews', (parseInt(localStorage.getItem('pageViews') || '0') + 1).toString());
+    </script>
+</body>
+</html>
